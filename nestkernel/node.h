@@ -144,7 +144,7 @@ public:
    * not have proxies on remote threads.
    *
    * This is used to discriminate between different types of nodes, when adding new
-   * nodes to the network. As of now, this function is only true for MUSIC related proxies?
+   * nodes to the network. As of now, this function is only true for NEST Interact related proxies?
    */
   virtual bool one_node_per_process() const;
 

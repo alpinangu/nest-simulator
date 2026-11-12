@@ -547,12 +547,12 @@ SimulationManager::prepare()
   kernel().node_manager.prepare_nodes();
 
   // we have to do enter_runtime after prepare_nodes, since we use
-  // calibrate to map the ports of MUSIC devices, which has to be done
+  // calibrate to map the ports of NEST Interact devices, which has to be done
   // before enter_runtime
   if ( not simulated_ )  // only enter the runtime mode once
   {
     double tick = Time::get_resolution().get_ms() * kernel().connection_manager.get_min_delay();
-    kernel().music_manager.enter_runtime( tick );
+    kernel().interact_manager.enter_runtime( tick );
   }
   prepared_ = true;
 
@@ -902,11 +902,11 @@ SimulationManager::update_()
             sw_deliver_spike_data_.stop();
           }
 
-#ifdef HAVE_MUSIC
-          // advance the time of music by one step (min_delay * h) must
+#ifdef HAVE_NEST_INTERACT
+          // advance the time of NEST Interact by one step (min_delay * h) must
           // be done after deliver_events_() since it calls
-          // music_event_out_proxy::handle(), which hands the spikes over to
-          // MUSIC *before* MUSIC time is advanced
+          // interact_event_out_proxy::handle(), which hands the spikes over to
+          // NEST Interact *before* NEST Interact time is advanced
 
           // wait until all threads are done -> synchronize
           kernel().get_omp_synchronization_simulation_stopwatch().start();
@@ -916,17 +916,17 @@ SimulationManager::update_()
 // the other threads are enforced to wait at the end of the block
 #pragma omp master
           {
-            // advance the time of music by one step (min_delay * h) must
+            // advance the time of NEST Interact by one step (min_delay * h) must
             // be done after deliver_events_() since it calls
-            // music_event_out_proxy::handle(), which hands the spikes over to
-            // MUSIC *before* MUSIC time is advanced
+            // interact_event_out_proxy::handle(), which hands the spikes over to
+            // NEST Interact *before* NEST Interact time is advanced
             if ( slice_ > 0 )
             {
-              kernel().music_manager.advance_music_time();
+              kernel().interact_manager.advance_interact_time();
             }
 
             // the following could be made thread-safe
-            kernel().music_manager.update_music_event_handlers( clock_, from_step_, to_step_ );
+            kernel().interact_manager.update_interact_event_handlers( clock_, from_step_, to_step_ );
           }
 // end of master section, all threads have to synchronize at this point
 #pragma omp barrier

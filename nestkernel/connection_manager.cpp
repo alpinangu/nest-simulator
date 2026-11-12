@@ -623,7 +623,8 @@ ConnectionManager::connect_arrays( const long* sources,
     size_t i = 0;
     for ( const auto& key : p_keys )
     {
-      const bool is_int = ( key == names::receptor_type or key == names::music_channel or key == names::synapse_label );
+      const bool is_int =
+        ( key == names::receptor_type or key == names::interact_channel or key == names::synapse_label );
 
       // Shifting the pointer to the first value of the parameter.
       param_pointers[ key ] = std::make_pair( p_values + i * n, is_int );
@@ -1551,7 +1552,7 @@ ConnectionManager::connection_required( Node*& source, Node*& target, size_t tid
   // thread-local nodes.
   if ( target->local_receiver() )
   {
-    // Connections to nodes with one node per process (MUSIC proxies
+    // Connections to nodes with one node per process (NEST Interact proxies
     // or similar devices) have to be established by the thread of the
     // target if the source is on the local process even though the
     // source may be a proxy on tid.

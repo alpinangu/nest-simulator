@@ -312,16 +312,16 @@ private:
   void add_devices_( Model& model, size_t min_node_id, size_t max_node_id );
 
   /**
-   * Add MUSIC nodes.
+   * Add NEST Interact nodes.
    *
-   * Nodes for MUSIC communication are added once per MPI process and are
+   * Nodes for NEST Interact communication are added once per MPI process and are
    * always placed on thread 0.
    *
    * @param model Model of neuron to create.
    * @param min_node_id node ID of first neuron to create.
    * @param max_node_id node ID of last neuron to create (inclusive).
    */
-  void add_music_nodes_( Model& model, size_t min_node_id, size_t max_node_id );
+  void add_interact_nodes_( Model& model, size_t min_node_id, size_t max_node_id );
 
   /**
    * @brief Append the NodeCollection instance into the NodeManager::nodeCollection_container.

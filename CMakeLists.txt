@@ -56,7 +56,7 @@ option( with-openmp "Build with OpenMP multi-threading [default=ON]." ON )
 # external libraries
 # To pin a specific installation root, set the corresponding <Package>_ROOT variable,
 # e.g. cmake -DGSL_ROOT=/opt/gsl or -DBoost_ROOT=/opt/boost.
-option( with-music "Build with MUSIC [default=OFF]. Requires -Dwith-mpi=ON." OFF )
+option( with-nest-interact "Build with NESTInteract [default=OFF]. Requires -Dwith-mpi=ON." OFF )
 option( with-sionlib "Build with SIONlib [default=OFF]. Requires -Dwith-mpi=ON." OFF )
 option( with-boost "Build with Boost [default=ON]." ON )
 option( with-hdf5 "Build with HDF5 [default=OFF]." OFF )
@@ -153,7 +153,7 @@ nest_process_with_detailed_timers()
 nest_process_with_cycle_timers()
 nest_process_with_threaded_timers()
 nest_process_with_mpi_sync_timer()
-nest_process_with_music()
+nest_process_with_nest_interact()
 nest_process_with_sionlib()
 nest_process_with_boost()
 nest_process_with_hdf5()
@@ -187,8 +187,9 @@ printInfo("Done configuring NEST version: ${NEST_VERSION}")
 enable_testing()
 set( TEST_OPTS "--with-python=${PYTHON}" )
 
-if ( HAVE_MUSIC )
-  set( TEST_OPTS "${TEST_OPTS};--with-music=${MUSIC_EXECUTABLE}" )
+# Enable NEST Interact tests if NEST was built with NEST Interact.
+if ( HAVE_NEST_INTERACT )
+  set( TEST_OPTS "${TEST_OPTS};--with-nest-interact" )
 endif ()
 
 add_custom_target( installcheck
@@ -255,10 +256,15 @@ endforeach ()
 set( MODULE_LINK_LIBS
   "${LTDL_LIBRARIES}"
   "${GSL_LIBRARIES}"
-  "${MUSIC_LIBRARIES}"
   "${MPI_CXX_LIBRARIES}"
   "${OpenMP_CXX_LIBRARIES}"
   "${SIONLIB_LIBRARIES}" )
+
+if ( HAVE_NEST_INTERACT )
+  get_target_property( _nest_interact_lib
+    NESTInteract::NESTInteract LOCATION )
+  list( APPEND MODULE_LINK_LIBS "${_nest_interact_lib}" )
+endif ()
 
 if ( with-libraries )
   set( MODULE_LINK_LIBS "${MODULE_LINK_LIBS};${with-libraries}" )
@@ -279,10 +285,16 @@ set( ALL_INCLUDES_tmp
   "${CMAKE_INSTALL_FULL_INCLUDEDIR}/nest"
   "${LTDL_INCLUDE_DIRS}"
   "${GSL_INCLUDE_DIRS}"
-  "${MUSIC_INCLUDE_DIRS}"
   "${OpenMP_CXX_INCLUDE_DIRS}"
   "${MPI_CXX_INCLUDE_PATH}"
   "${_boost_inc}" )
+
+if ( HAVE_NEST_INTERACT )
+  get_target_property( _nest_interact_inc
+    NESTInteract::NESTInteract INTERFACE_INCLUDE_DIRECTORIES )
+  list( APPEND ALL_INCLUDES_tmp ${_nest_interact_inc} )
+endif ()
+
 set( ALL_INCLUDES "" )
 foreach ( INC ${ALL_INCLUDES_tmp} ${with-includes} )
   if ( INC AND NOT INC STREQUAL "" )

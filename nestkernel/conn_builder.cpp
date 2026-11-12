@@ -166,9 +166,9 @@ BipartiteConnBuilder::BipartiteConnBuilder( NodeCollectionPTR sources,
 
     Dictionary syn_defaults = kernel().model_manager.get_connector_defaults( synapse_model_id_[ synapse_indx ] );
 
-#ifdef HAVE_MUSIC
-    // We allow music_channel as alias for receptor_type during connection setup
-    syn_defaults[ names::music_channel ] = 0;
+#ifdef HAVE_NEST_INTERACT
+    // We allow interact_channel as alias for receptor_type during connection setup
+    syn_defaults[ names::interact_channel ] = 0;
 #endif
 
     set_synapse_params( syn_defaults, syn_params, synapse_indx );

@@ -72,7 +72,7 @@ set ( nestkernel_sources
       conn_builder.h conn_builder_impl.h conn_builder.cpp
       conn_builder_factory.h
       sonata_connector.h sonata_connector.cpp
-      music_manager.cpp music_manager.h
+      nest_interact_manager.cpp nest_interact_manager.h
       nest.h nest_impl.h nest.cpp
       synaptic_element.h synaptic_element.cpp
       growth_curve.h growth_curve.cpp
@@ -121,11 +121,11 @@ set ( nestkernel_sources
       cycle_time_log.h cycle_time_log.cpp
       )
 
-if ( HAVE_MUSIC )
+if ( HAVE_NEST_INTERACT )
   set( nestkernel_sources
     ${nestkernel_sources}
-    music_event_handler.h music_event_handler.cpp
-    music_rate_in_handler.h music_rate_in_handler.cpp
+    nest_interact_event_handler.h nest_interact_event_handler.cpp
+    nest_interact_rate_in_handler.h nest_interact_rate_in_handler.cpp
   )
 endif ()
 
@@ -160,9 +160,15 @@ target_link_libraries( nestkernel
     nestutil models
     MPI::MPI_CXX
   PRIVATE
-    ${LTDL_LIBRARIES} ${MUSIC_LIBRARIES} ${SIONLIB_LIBRARIES} ${HDF5_LIBRARIES}
+    ${LTDL_LIBRARIES} ${SIONLIB_LIBRARIES} ${HDF5_LIBRARIES}
     OpenMP::OpenMP_CXX
 )
+
+if ( HAVE_NEST_INTERACT )
+  target_link_libraries( nestkernel
+    PUBLIC NESTInteract::NESTInteract
+  )
+endif ()
 
 target_include_directories( nestkernel PRIVATE
   ${PROJECT_SOURCE_DIR}/thirdparty

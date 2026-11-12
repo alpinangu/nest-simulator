@@ -109,7 +109,7 @@ public:
 
   /**
    * Finalize MPI communication (needs to be separate from MPIManager::finalize
-   * when compiled with MUSIC since spikes can arrive and handlers called here)
+   * when compiled with NEST Interact since spikes can arrive and handlers called here)
    */
   void mpi_finalize( int exitcode );
 

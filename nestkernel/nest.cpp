@@ -24,6 +24,7 @@
 
 // C++ includes:
 #include <cassert>
+#include <cmath>
 
 // Includes from nestkernel:
 #include "exceptions.h"
@@ -86,8 +87,8 @@ void
 shutdown_nest( int exitcode )
 {
   // We must MPI_Finalize before the KernelManager() destructor runs, because
-  // both MusicManager and MPIManager may be involved, with mpi_finalize()
-  // delegating to MusicManager, which is deleted long before MPIManager.
+  // both InteractManager and MPIManager may be involved, with mpi_finalize()
+  // delegating to InteractManager, which is deleted long before MPIManager.
   kernel().mpi_manager.mpi_finalize( exitcode );
 }
 
@@ -540,6 +541,36 @@ void
 synchronize()
 {
   kernel().mpi_manager.synchronize();
+}
+
+void
+set_acceptable_latency( const std::string& port_name, double latency )
+{
+#ifdef HAVE_NEST_INTERACT
+  if ( not std::isfinite( latency ) or latency < 0.0 )
+  {
+    throw BadParameter( "Acceptable latency must be finite and non-negative." );
+  }
+
+  kernel().interact_manager.set_interact_in_port_acceptable_latency( port_name, latency );
+  kernel().interact_manager.set_interact_in_port_acceptable_latency( port_name, latency );
+#else
+  throw NotImplemented( "SetAcceptableLatency requires NEST built with NEST Interact support." );
+#endif
+}
+
+void
+set_max_buffered( const std::string& port_name, int size )
+{
+#ifdef HAVE_NEST_INTERACT
+  if ( not std::isfinite( size ) or size < 0 )
+  {
+    throw BadParameter( "Acceptable buffer suze must be finite and non-negative." );
+  }
+  kernel().interact_manager.set_interact_in_port_max_buffered( port_name, size );
+#else
+  throw NotImplemented( "SetAcceptableLatency requires NEST built with NEST Interact support." );
+#endif
 }
 
 void

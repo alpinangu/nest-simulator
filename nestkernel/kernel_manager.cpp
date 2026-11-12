@@ -55,7 +55,7 @@ KernelManager::get_build_info_()
   constexpr unsigned int EXITCODE_SKIPPED_HAVE_MPI = 202;
   constexpr unsigned int EXITCODE_SKIPPED_NO_THREADING = 203;
   constexpr unsigned int EXITCODE_SKIPPED_NO_GSL = 204;
-  constexpr unsigned int EXITCODE_SKIPPED_NO_MUSIC = 205;
+  constexpr unsigned int EXITCODE_SKIPPED_NO_NEST_INTERACT = 205;
 
   Dictionary build_info;
 
@@ -100,10 +100,10 @@ KernelManager::get_build_info_()
   build_info[ "have_boost" ] = false;
 #endif
 
-#ifdef HAVE_MUSIC
-  build_info[ "have_music" ] = true;
+#ifdef HAVE_NEST_INTERACT
+  build_info[ "have_interact" ] = true;
 #else
-  build_info[ "have_music" ] = false;
+  build_info[ "have_interact" ] = false;
 #endif
 
 #ifdef HAVE_SIONLIB
@@ -132,7 +132,7 @@ KernelManager::get_build_info_()
   exitcodes[ "skipped_have_mpi" ] = EXITCODE_SKIPPED_HAVE_MPI;
   exitcodes[ "skipped_no_threading" ] = EXITCODE_SKIPPED_NO_THREADING;
   exitcodes[ "skipped_no_gsl" ] = EXITCODE_SKIPPED_NO_GSL;
-  exitcodes[ "skipped_no_music" ] = EXITCODE_SKIPPED_NO_MUSIC;
+  exitcodes[ "skipped_no_nest_interact" ] = EXITCODE_SKIPPED_NO_NEST_INTERACT;
   exitcodes[ "scripterror" ] = EXITCODE_SCRIPTERROR;
   exitcodes[ "abort" ] = NEST_EXITCODE_ABORT;
   exitcodes[ "userabort" ] = EXITCODE_USERABORT;
@@ -174,7 +174,7 @@ KernelManager::KernelManager()
   , event_delivery_manager()
   , io_manager()
   , model_manager()
-  , music_manager()
+  , interact_manager()
   , node_manager()
   , managers( { &logging_manager,
       &mpi_manager,
@@ -188,7 +188,7 @@ KernelManager::KernelManager()
       &event_delivery_manager,
       &io_manager,
       &model_manager,
-      &music_manager,
+      &interact_manager,
       &node_manager } )
   , initialized_( false )
 {

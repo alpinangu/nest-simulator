@@ -33,41 +33,41 @@ def network():
     yield local_nrns, nrns
 
 
-@pytest.mark.skipif_missing_music
+@pytest.mark.skipif_missing_interact
 def test_issue_1974_in(network):
     """
-    For each of the two parrot neurons, exactly one connection from/to the in/out MUSIC proxy must be created,
+    For each of the two parrot neurons, exactly one connection from/to the in/out NEST Interact proxy must be created,
     specifically to the proxy on the rank on which the parrot neuron exists. Therefore, the pooled connections across
     ranks must be identical independent of number of ranks.
     """
 
     local_nrns, nrns = network
 
-    music_in = nest.Create("music_event_in_proxy", 1, {"port_name": "in_spikes"})
+    interact_in = nest.Create("interact_event_in_proxy", 1, {"port_name": "in_spikes"})
 
-    nest.Connect(music_in, nrns)
+    nest.Connect(interact_in, nrns)
 
-    in_targets = nest.GetConnections(source=music_in).get("target")
+    in_targets = nest.GetConnections(source=interact_in).get("target")
     if isinstance(in_targets, int):
         in_targets = [in_targets]
     assert sorted(in_targets) == local_nrns
 
 
-@pytest.mark.skipif_missing_music
+@pytest.mark.skipif_missing_interact
 def test_issue_1974_out(network):
     """
-    For each of the two parrot neurons, exactly one connection from/to the in/out MUSIC proxy must be created,
+    For each of the two parrot neurons, exactly one connection from/to the in/out NEST Interact proxy must be created,
     specifically to the proxy on the rank on which the parrot neuron exists. Therefore, the pooled connections across
     ranks must be identical independent of number of ranks.
     """
 
     local_nrns, nrns = network
 
-    music_out = nest.Create("music_event_out_proxy", 1, {"port_name": "out_spikes"})
+    interact_out = nest.Create("interact_event_out_proxy", 1, {"port_name": "out_spikes"})
 
-    nest.Connect(nrns, music_out)
+    nest.Connect(nrns, interact_out)
 
-    out_targets = nest.GetConnections(target=music_out).get("source")
+    out_targets = nest.GetConnections(target=interact_out).get("source")
     if isinstance(out_targets, int):
         out_targets = [out_targets]
     assert sorted(out_targets) == local_nrns

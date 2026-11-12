@@ -56,7 +56,7 @@ Required arguments:
 
 Options:
     --with-python=<exe>    The Python executable to use
-    --with-music=<exe>     The MUSIC executable to use
+    --with-nest-interact   Enable NEST Interact integration tests
     --help                 Print program options and exit
 EOF
 
@@ -65,7 +65,7 @@ EOF
 
 PREFIX=""
 PYTHON=""
-MUSIC=""
+HAVE_NEST_INTERACT=False
 while test $# -gt 0 ; do
     case "$1" in
         --help)
@@ -77,8 +77,8 @@ while test $# -gt 0 ; do
         --with-python=*)
             PYTHON="${1/--with-python=/}"
             ;;
-        --with-music=*)
-            MUSIC="${1/--with-music=/}"
+        --with-nest-interact)
+            HAVE_NEST_INTERACT=True
             ;;
         *)
             usage 1 "$1"
@@ -119,7 +119,7 @@ export PYTHONPATH="${NEST_PY_PATH}${PYTHONPATH:+:$PYTHONPATH}"
 TEST_BASEDIR="${PREFIX}/share/nest/testsuite"
 
 # Create the report directory in the directory in which make installcheck is called (do_tests.sh is run).
-# Use absolute pathnames, this is necessary for MUSIC tests which otherwis will not find the logfiles
+# Use absolute pathnames, this is necessary for NEST Interact tests which otherwis will not find the logfiles
 # while running in temporary directories.
 REPORTDIR="${PWD}/$(mktemp -d test_report_XXX)"
 
@@ -134,7 +134,6 @@ get_build_info ()
 HAVE_BOOST="$(get_build_info have_boost)"
 HAVE_MPI="$(get_build_info have_mpi)"
 HAVE_OPENMP="$(get_build_info have_threads)"
-HAVE_MUSIC=${MUSIC:+True}
 
 if test "${HAVE_MPI}" = "True"; then
     MPI_LAUNCHER="$(get_build_info mpiexec)"
@@ -176,9 +175,8 @@ echo "  Sysinfo: $(uname -s -r -m)"
 echo
 echo "  NEST version ....... $(get_build_info version)"
 echo "  PREFIX ............. $PREFIX"
-if test "${HAVE_MUSIC}" = "True"; then
-    MUSIC_VERSION="$("${MUSIC}" --version | head -n1 | cut -d' ' -f2)"
-    echo "  MUSIC executable ... ${MUSIC} (version ${MUSIC_VERSION})"
+if test "${HAVE_NEST_INTERACT}" = "True"; then
+    echo "  NEST Interact tests ... enabled"
 fi
 if test -n "${PYTHON}"; then
     PYTHON_VERSION="$("${PYTHON}" --version | cut -d' ' -f2)"
@@ -210,16 +208,16 @@ HEADLINE="NEST $(get_build_info version) testsuite log"
 
 
 echo
-echo "Phase 6: Running MUSIC tests"
+echo "Phase 6: Running NEST Interact tests"
 echo "----------------------------"
-if test "${MUSIC}"; then
-    junit_open '06_musictests'
+if test "${HAVE_NEST_INTERACT}" = "True"; then
+    junit_open '06_nestinteracttests'
 
     # Create a temporary directory with a unique name.
     BASEDIR="$PWD"
-    TMPDIR_MUSIC="$(mktemp -d)"
+    TMPDIR_INTERACT="$(mktemp -d)"
 
-    TESTDIR="${TEST_BASEDIR}/musictests/"
+    TESTDIR="${TEST_BASEDIR}/nestinteracttests/"
 
     # Initialize tracking variables to avoid 'unbound variable' errors under set -u
     JUNIT_TESTS=0
@@ -228,15 +226,18 @@ if test "${MUSIC}"; then
     TIME_TOTAL=0
 
     # shellcheck disable=SC2044
-    for test_name in $(find "${TESTDIR}" -maxdepth 1 -name '*.music' -printf '%f\n'); do
-        music_file="${TESTDIR}/${test_name}"
+    for yaml_file in "${TESTDIR}"/*.yaml; do
+        test_name="$(basename "${yaml_file}")"
 
-        # Collect the list of Python files from the '.music' file.
-        py_files=()
+        # Collect the list of Python files from the '.yaml' file.
+        py_files=("")
 
-        # Use sed to strip leading spaces and 'binary=', leaving only the file path.
+        # Use sed to strip leading spaces and 'binary:', leaving only the file path.
         # We pipe to grep to ensure we only capture lines containing '.py'.
-        readarray -t raw_py_files < <(sed -n 's/^[[:space:]]*binary=\(.*\)/\1/p' "${music_file}" | grep '\.py' || true)
+        raw_py_files=()
+        while IFS= read -r raw_file; do
+            raw_py_files+=("${raw_file}")
+        done < <(sed -n 's/^[[:space:]]*binary:[[:space:]]*\(.*\)/\1/p' "${yaml_file}" | grep '\.py' || true)
         if [ ${#raw_py_files[@]} -gt 0 ]; then
             for raw_file in "${raw_py_files[@]}"; do
                 # Construct the full path.
@@ -249,41 +250,43 @@ if test "${MUSIC}"; then
                 fi
             done
         else
-            echo "No python files found in music file ${music_file}"
+            echo "No python files found in YAML file ${yaml_file}"
         fi
 
         # Check if there is an accompanying shell script for the test.
-        sh_file="${TESTDIR}/$(basename "${music_file}" ".music").sh"
+        sh_file="${TESTDIR}/$(basename "${yaml_file}" ".yaml").sh"
         if test ! -f "${sh_file}"; then sh_file=""; fi
 
         # Check if there is an accompanying input data file
-        input_file="${TESTDIR}/$(basename "${music_file}" ".music")0.dat"
+        input_file="${TESTDIR}/$(basename "${yaml_file}" ".yaml")0.dat"
         if test ! -f "${input_file}"; then input_file=""; fi
 
-        # Calculate the total number of processes from the '.music' file.
-        np="$(($(sed -n 's/np=//p' "${music_file}" | paste -sd'+' -)))"
-        test_command="${MPI_LAUNCHER_CMDLINE} ${np} ${MUSIC} ${test_name}"
+        # Calculate the total number of processes from the '.yaml' file.
+        np="$(($(sed -n 's/^[[:space:]]*np:[[:space:]]*//p' "${yaml_file}" | paste -sd'+' -)))"
+        test_command="${MPI_LAUNCHER_CMDLINE} ${np} ${PYTHON} launch.py"
 
         proc_txt="processes"
         if test $np -eq 1; then proc_txt="process"; fi
         echo          "Running test '${test_name}' with $np $proc_txt... " >> "${TEST_LOGFILE}"
         printf '%s' "  Running test '${test_name}' with $np $proc_txt... "
 
-        # Copy everything to TMPDIR_MUSIC.
+                # Copy everything to TMPDIR_INTERACT.
         # Note that variables might also be empty, so test for file existence first.
         # We double-quote "${py_files[@]}" so bash expands it to individual, safe arguments.
-        for filename in "${music_file}" "${sh_file}" "${input_file}" "${py_files[@]}"; do
+        for filename in "${TESTDIR}/launch.py" "${yaml_file}" "${sh_file}" "${input_file}" "${py_files[@]}"; do
             if test -n "${filename}" && test -e "${filename}"; then
-                cp "${filename}" "${TMPDIR_MUSIC}"
+                cp "${filename}" "${TMPDIR_INTERACT}"
             fi
         done
 
-        # Create the runner script in TMPDIR_MUSIC.
-        cd "${TMPDIR_MUSIC}"
+        cp "${yaml_file}" "${TMPDIR_INTERACT}/config.yaml"
+
+        # Create the runner script in TMPDIR_INTERACT.
+        cd "${TMPDIR_INTERACT}"
         {
             echo "#!/usr/bin/env sh"
             echo "set +e"
-            echo "NEST_DATA_PATH=\"${TMPDIR_MUSIC}\""
+            echo "NEST_DATA_PATH=\"${TMPDIR_INTERACT}\""
             echo "timeout 5m ${test_command} > ${TEST_OUTFILE} 2>&1 < /dev/null"
             echo "RET=\$?"
             echo "if [ \$RET -eq 124 ]; then echo 'TIMEOUT_ERROR' >> ${TEST_OUTFILE}; fi"
@@ -295,9 +298,8 @@ if test "${MUSIC}"; then
         } >"runner.sh"
 
         # Run the script and measure execution time. Copy the output to the logfile.
-        music_path="$(dirname "${MUSIC}")"
         chmod 755 "runner.sh"
-        TIME_ELAPSED="$(PATH="$PATH:${music_path}" time_cmd ./runner.sh )"
+        TIME_ELAPSED="$(time_cmd ./runner.sh)"
         TIME_TOTAL="$(( TIME_TOTAL + TIME_ELAPSED ))"
         sed -e 's/^/   > /g' "${TEST_OUTFILE}" >> "${TEST_LOGFILE}"
 
@@ -319,7 +321,7 @@ if test "${MUSIC}"; then
             else
                 echo "Failure"
                 JUNIT_FAILURES="$(( JUNIT_FAILURES + 1 ))"
-                junit_write "musictests" "${test_name}" "failure" "$(cat "${TEST_OUTFILE}")"
+                junit_write "nestinteracttests" "${test_name}" "failure" "exit code ${exit_code}" "$(cat "${TEST_OUTFILE}")"
             fi
         else
             if test "$exit_code" -ne 0; then
@@ -330,7 +332,7 @@ if test "${MUSIC}"; then
             else
                 echo "Failure (test failed to fail)"
                 JUNIT_FAILURES="$(( JUNIT_FAILURES + 1 ))"
-                junit_write "musictests" "${test_name}" "failure" "$(cat "${TEST_OUTFILE}")"
+                junit_write "nestinteracttests" "${test_name}" "failure" "exit code ${exit_code}" "$(cat "${TEST_OUTFILE}")"
             fi
         fi
 
@@ -339,7 +341,7 @@ if test "${MUSIC}"; then
 
     junit_close
 else
-    echo "  Not running MUSIC tests because NEST was compiled without support"
+    echo "  Not running NEST Interact tests because NEST was compiled without support"
     echo "  for it."
 fi
 
@@ -443,8 +445,8 @@ fi
 if test "${HAVE_OPENMP}" = "True"; then
    SUMMARY_OPTS+=("--have-openmp")
 fi
-if test "${HAVE_MUSIC}" = "True"; then
-   SUMMARY_OPTS+=("--have-music")
+if test "${HAVE_NEST_INTERACT}" = "True"; then
+   SUMMARY_OPTS+=("--have-nest-interact")
 fi
 if test "${HAVE_BOOST}" = "True"; then
    SUMMARY_OPTS+=("--have-boost")

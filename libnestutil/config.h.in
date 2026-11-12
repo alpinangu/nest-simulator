@@ -69,8 +69,8 @@
 /* Boost is available. */
 #cmakedefine HAVE_BOOST 1
 
-/* MUSIC support enabled? */
-#cmakedefine HAVE_MUSIC 1
+/* NEST Interact support enabled? */
+#cmakedefine HAVE_NEST_INTERACT 1
 
 /* define for STL vector capacity base unity */
 #cmakedefine HAVE_STL_VECTOR_BASE_CAPACITY_GREATER_ONE 1

@@ -118,22 +118,22 @@ MPIManager::init_mpi( int* argc, char** argv[] )
 
   if ( init == 0 )
   {
-#ifdef HAVE_MUSIC
-    kernel().music_manager.init_music( argc, argv );
-    // get a communicator from MUSIC
-    set_communicator( static_cast< MPI_Comm >( kernel().music_manager.communicator() ) );
-#else  /* #ifdef HAVE_MUSIC */
+#ifdef HAVE_NEST_INTERACT
+    kernel().interact_manager.init_interact( argc, argv );
+    // get a communicator from NEST Interact
+    set_communicator( static_cast< MPI_Comm >( kernel().interact_manager.communicator() ) );
+#else  /* #ifdef HAVE_NEST_INTERACT */
     int provided_thread_level;
     MPI_Init_thread( argc, argv, MPI_THREAD_FUNNELED, &provided_thread_level );
     set_communicator( MPI_COMM_WORLD );
-#endif /* #ifdef HAVE_MUSIC */
+#endif /* #ifdef HAVE_NEST_INTERACT */
   }
   else
   {
-#ifdef HAVE_MUSIC
+#ifdef HAVE_NEST_INTERACT
     LOG( VerbosityLevel::ERROR,
       "MPIManager::init_mpi()",
-      "When compiled with MUSIC, NEST must be initialized before any other modules that call MPI_Init(). "
+      "When compiled with NEST Interact, NEST must be initialized before any other modules that call MPI_Init(). "
       "Calling MPI_Abort()." );
     comm = MPI_COMM_WORLD;
     mpi_abort( 1 );
@@ -290,7 +290,7 @@ MPIManager::mpi_finalize( int exitcode )
   {
     if ( exitcode == 0 )
     {
-      kernel().music_manager.music_finalize();  // calls MPI_Finalize()
+      kernel().interact_manager.interact_finalize();  // calls MPI_Finalize()
     }
     else
     {

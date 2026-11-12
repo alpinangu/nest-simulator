@@ -223,6 +223,20 @@ void cleanup();
 void synchronize();
 
 /**
+ * Set acceptable latency for a nest-interact input port.
+ * @param port_name Input port name.
+ * @param latency Acceptable latency in milliseconds.
+ */
+void set_acceptable_latency( const std::string& port_name, double latency );
+
+/**
+ * Set max buffered for a nest-interact input port.
+ * @param port_name Input port name.
+ * @param latency Buffer size
+ */
+void set_max_buffered( const std::string& port_name, int size );
+
+/**
  * Create a new Mask object using the mask factory.
  * @param name Mask type to create.
  * @param d    Dictionary with parameters specific for this mask type.

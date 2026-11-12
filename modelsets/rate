@@ -10,6 +10,6 @@ rate_connection_instantaneous
 rate_connection_delayed
 lin_rate
 gauss_rate
-music_rate_out_proxy
-music_rate_in_proxy
+interact_rate_out_proxy
+interact_rate_in_proxy
 multimeter

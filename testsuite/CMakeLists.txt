@@ -20,11 +20,11 @@
 set( TESTSUBDIRS
     pytests
     cpptests
-    musictests
+    nestinteracttests
 )
 
 add_subdirectory( cpptests )
-add_subdirectory( musictests )
+add_subdirectory( nestinteracttests )
 
 install( DIRECTORY ${TESTSUBDIRS}
     DESTINATION ${CMAKE_INSTALL_DATADIR}/testsuite

@@ -358,7 +358,7 @@ const std::string mu( "mu" );
 const std::string mu_minus( "mu_minus" );
 const std::string mu_plus( "mu_plus" );
 const std::string mult_coupling( "mult_coupling" );
-const std::string music_channel( "music_channel" );
+const std::string interact_channel( "interact_channel" );
 
 const std::string N( "N" );
 const std::string NMDA( "NMDA" );

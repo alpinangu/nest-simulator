@@ -588,6 +588,11 @@ def llapi_cleanup():
 def llapi_synchronize():
     synchronize()
 
+def llapi_set_acceptable_latency(str port_name not None, double latency):
+    set_acceptable_latency(pystr_to_string(port_name), latency)
+
+def llapi_set_max_buffered(str port_name not None, int size):
+    set_max_buffered(pystr_to_string(port_name), size)
 
 def llapi_copy_model(oldmodname, newmodname, object params):
     cdef Dictionary params_dict = pydict_to_Dictionary(params)

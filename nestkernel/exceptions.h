@@ -1247,13 +1247,13 @@ public:
   }
 };
 
-#ifdef HAVE_MUSIC
+#ifdef HAVE_NEST_INTERACT
 /**
- * Exception to be thrown if a music_event_out_proxy is generated, but the music
+ * Exception to be thrown if a interact_event_out_proxy is generated, but the NEST Interact
  * port is unmapped.
  * @ingroup KernelExceptions
  */
-class MUSICPortUnconnected : public KernelException
+class InteractPortUnconnected : public KernelException
 {
 private:
   std::string msg_;
@@ -1263,13 +1263,13 @@ public:
    * @note model should be passed from get_name() to ensure that
    *             names of copied models are reported correctly.
    * @param model     name of model causing problem
-   * @param portname  name of MUSIC port
+   * @param portname  name of NEST Interact port
    */
-  MUSICPortUnconnected( const std::string& model, const std::string& portname )
-    : KernelException( "MUSICPortUnconnected" )
+  InteractPortUnconnected( const std::string& model, const std::string& portname )
+    : KernelException( "InteractPortUnconnected" )
   {
     msg_ = String::compose(
-      "Cannot use instance of model %1 because the MUSIC "
+      "Cannot use instance of model %1 because the NEST Interact "
       "port %2 is unconnected.",
       model,
       portname );
@@ -1284,17 +1284,17 @@ public:
   std::string
   exception_name() const override
   {
-    return "MUSICPortUnconnected";
+    return "InteractPortUnconnected";
   }
 };
 
 
 /**
- * Exception to be thrown if a music_event_out_proxy is generated, but the
- * music port has no width.
+ * Exception to be thrown if a interact_event_out_proxy is generated, but the
+ * interact port has no width.
  * @ingroup KernelExceptions
  */
-class MUSICPortHasNoWidth : public KernelException
+class InteractPortHasNoWidth : public KernelException
 {
 private:
   std::string msg_;
@@ -1304,13 +1304,13 @@ public:
    * @note model should be passed from get_name() to ensure that
    *             names of copied models are reported correctly.
    * @param model     name of model causing problem
-   * @param portname  name of MUSIC port
+   * @param portname  name of NEST Interact port
    */
-  MUSICPortHasNoWidth( const std::string& model, const std::string& portname )
-    : KernelException( "MUSICPortHasNoWidth" )
+  InteractPortHasNoWidth( const std::string& model, const std::string& portname )
+    : KernelException( "InteractPortHasNoWidth" )
   {
     msg_ = String::compose(
-      "Cannot use instance of model %1 because the MUSIC "
+      "Cannot use instance of model %1 because the NEST Interact "
       "port %2 has no width specified in configuration file.",
       model,
       portname );
@@ -1325,7 +1325,7 @@ public:
   std::string
   exception_name() const override
   {
-    return "MUSICPortHasNoWidth";
+    return "InteractPortHasNoWidth";
   }
 };
 
@@ -1334,7 +1334,7 @@ public:
  * published port.
  * @ingroup KernelExceptions
  */
-class MUSICPortAlreadyPublished : public KernelException
+class InteractPortAlreadyPublished : public KernelException
 {
 private:
   std::string msg_;
@@ -1344,13 +1344,13 @@ public:
    * @note model should be passed from get_name() to ensure that
    *             names of copied models are reported correctly.
    * @param model     name of model causing problem
-   * @param portname  name of MUSIC port
+   * @param portname  name of NEST Interact port
    */
-  MUSICPortAlreadyPublished( const std::string& model, const std::string& portname )
-    : KernelException( "MUSICPortAlreadyPublished" )
+  InteractPortAlreadyPublished( const std::string& model, const std::string& portname )
+    : KernelException( "InteractPortAlreadyPublished" )
   {
     msg_ = String::compose(
-      "The instance of model %1 cannot change the MUSIC "
+      "The instance of model %1 cannot change the NEST Interact "
       "port / establish connections %2 since it is already published.",
       model,
       portname );
@@ -1365,7 +1365,7 @@ public:
   std::string
   exception_name() const override
   {
-    return "MUSICPortAlreadyPublished";
+    return "InteractPortAlreadyPublished";
   }
 };
 
@@ -1374,7 +1374,7 @@ public:
  * published port.
  * @ingroup KernelExceptions
  */
-class MUSICSimulationHasRun : public KernelException
+class InteractSimulationHasRun : public KernelException
 {
 private:
   std::string msg_;
@@ -1385,8 +1385,8 @@ public:
    *             names of copied models are reported correctly.
    * @param model     name of model causing problem
    */
-  MUSICSimulationHasRun( const std::string& model )
-    : KernelException( "MUSICSimulationHasRun" )
+  InteractSimulationHasRun( const std::string& model )
+    : KernelException( "InteractSimulationHasRun" )
   {
     msg_ = String::compose(
       "The instance of model %1 won't work, since the simulation "
@@ -1403,16 +1403,16 @@ public:
   std::string
   exception_name() const override
   {
-    return "MUSICSimulationHasRun";
+    return "InteractSimulationHasRun";
   }
 };
 
 /**
  * Exception to be thrown if the user tries to map a channel that exceeds the
- * width of the MUSIC port.
+ * width of the NEST Interact port.
  * @ingroup KernelExceptions
  */
-class MUSICChannelUnknown : public KernelException
+class InteractChannelUnknown : public KernelException
 {
 private:
   std::string msg_;
@@ -1422,11 +1422,11 @@ public:
    * @note model should be passed from get_name() to ensure that
    *             names of copied models are reported correctly.
    * @param model     name of model causing problem
-   * @param portname  name of MUSIC port
+   * @param portname  name of NEST Interact port
    * @param channel   channel number
    */
-  MUSICChannelUnknown( const std::string& model, const std::string& portname, int channel )
-    : KernelException( "MUSICChannelUnknown" )
+  InteractChannelUnknown( const std::string& model, const std::string& portname, int channel )
+    : KernelException( "InteractChannelUnknown" )
   {
     msg_ = String::compose(
       "The port %1 cannot be mapped in %2 because the channel %3 "
@@ -1445,7 +1445,7 @@ public:
   std::string
   exception_name() const override
   {
-    return "MUSICChannelUnknown";
+    return "InteractChannelUnknown";
   }
 };
 
@@ -1454,17 +1454,17 @@ public:
  * NEST.
  * @ingroup KernelExceptions
  */
-class MUSICPortUnknown : public KernelException
+class InteractPortUnknown : public KernelException
 {
 private:
   std::string msg_;
 
   /**
-   * @param portname  name of MUSIC port
+   * @param portname  name of NEST Interact port
    */
 public:
-  MUSICPortUnknown( const std::string& portname )
-    : KernelException( "MUSICPortUnknown" )
+  InteractPortUnknown( const std::string& portname )
+    : KernelException( "InteractPortUnknown" )
   {
     msg_ = String::compose( "The port %1 does not exist.", portname );
   }
@@ -1478,16 +1478,16 @@ public:
   std::string
   exception_name() const override
   {
-    return "MUSICPortUnknown";
+    return "InteractPortUnknown";
   }
 };
 
 /**
  * Exception to be thrown if the user tries to map a channel that exceeds the
- * width of the MUSIC port.
+ * width of the NEST Interact port.
  * @ingroup KernelExceptions
  */
-class MUSICChannelAlreadyMapped : public KernelException
+class InteractChannelAlreadyMapped : public KernelException
 {
 private:
   std::string msg_;
@@ -1497,11 +1497,11 @@ public:
    * @note model should be passed from get_name() to ensure that
    *             names of copied models are reported correctly.
    * @param model     name of model causing problem
-   * @param portname  name of MUSIC port
+   * @param portname  name of NEST Interact port
    * @param channel   channel number
    */
-  MUSICChannelAlreadyMapped( const std::string& model, const std::string& portname, int channel )
-    : KernelException( "MUSICChannelAlreadyMapped" )
+  InteractChannelAlreadyMapped( const std::string& model, const std::string& portname, int channel )
+    : KernelException( "InteractChannelAlreadyMapped" )
   {
     msg_ = String::compose(
       "The channel %1 of port %2 has already be mapped "
@@ -1520,10 +1520,10 @@ public:
   std::string
   exception_name() const override
   {
-    return "MUSICChannelAlreadyMapped";
+    return "InteractChannelAlreadyMapped";
   }
 };
-#endif  // HAVE_MUSIC
+#endif  // HAVE_NEST_INTERACT
 
 #ifdef HAVE_MPI
 class MPIPortsFileUnknown : public KernelException

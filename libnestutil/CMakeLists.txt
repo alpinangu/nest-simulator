@@ -54,6 +54,12 @@ target_link_libraries(nestutil
     MPI::MPI_CXX
 )
 
+if ( HAVE_NEST_INTERACT )
+  target_link_libraries( nestutil
+    PUBLIC NESTInteract::NESTInteract
+  )
+endif ()
+
 target_include_directories(nestutil PRIVATE
     ${PROJECT_SOURCE_DIR}/libnestutil
     ${PROJECT_BINARY_DIR}/libnestutil

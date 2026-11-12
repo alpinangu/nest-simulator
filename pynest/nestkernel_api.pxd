@@ -195,6 +195,8 @@ cdef extern from "nest.h" namespace "nest":
     void run( const double& t ) except +custom_exception_handler
     void cleanup() except +custom_exception_handler
     void synchronize() except +custom_exception_handler
+    void set_acceptable_latency(const string& port_name, double latency) except +custom_exception_handler
+    void set_max_buffered(const string& port_name, int size) except +custom_exception_handler
     void copy_model( const string&, const string&, const Dictionary& ) except +custom_exception_handler
     ParameterPTR create_parameter( const Dictionary& param_dict ) except +custom_exception_handler
     double get_value( const ParameterPTR param ) except +custom_exception_handler

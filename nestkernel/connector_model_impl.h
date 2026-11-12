@@ -113,9 +113,9 @@ void
 GenericConnectorModel< ConnectionT >::set_status( const Dictionary& d )
 {
   d.update_integer_value( names::receptor_type, receptor_type_ );
-#ifdef HAVE_MUSIC
-  // We allow music_channel as alias for receptor_type during connection setup
-  d.update_integer_value( names::music_channel, receptor_type_ );
+#ifdef HAVE_NEST_INTERACT
+  // We allow interact_channel as alias for receptor_type during connection setup
+  d.update_integer_value( names::interact_channel, receptor_type_ );
 #endif
 
   // If the parameter dict d contains /delay, this should set the delay
@@ -281,9 +281,9 @@ GenericConnectorModel< ConnectionT >::add_connection( Node& src,
   // receptor type. We must not change the receptor_type_ data member, because
   // that represents the *default* value. See #921.
   size_t actual_receptor_type = receptor_type_;
-#ifdef HAVE_MUSIC
-  // We allow music_channel as alias for receptor_type during connection setup
-  p.update_integer_value( names::music_channel, actual_receptor_type );
+#ifdef HAVE_NEST_INTERACT
+  // We allow interact_channel as alias for receptor_type during connection setup
+  p.update_integer_value( names::interact_channel, actual_receptor_type );
 #endif
   p.update_integer_value( names::receptor_type, actual_receptor_type );
 

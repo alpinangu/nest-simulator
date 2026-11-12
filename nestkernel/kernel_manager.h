@@ -35,7 +35,7 @@
 #include "modelrange_manager.h"
 #include "module_manager.h"
 #include "mpi_manager.h"
-#include "music_manager.h"
+#include "nest_interact_manager.h"
 #include "node_manager.h"
 #include "random_manager.h"
 #include "simulation_manager.h"
@@ -241,7 +241,7 @@ public:
   EventDeliveryManager event_delivery_manager;
   IOManager io_manager;
   ModelManager model_manager;
-  MUSICManager music_manager;
+  InteractManager interact_manager;
   NodeManager node_manager;
   /**@}*/
 

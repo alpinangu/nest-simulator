@@ -84,7 +84,7 @@ def pytest_configure(config):
     )
     config.addinivalue_line(
         "markers",
-        "skipif_missing_music: mark tests requiring MUSIC",
+        "skipif_missing_interact: mark tests requiring NEST Interact",
     )
     config.addinivalue_line(
         "markers",
@@ -198,18 +198,18 @@ def skipif_missing_boost(request, have_boost):
 
 
 @pytest.fixture(scope="session")
-def have_music():
-    return nest.build_info["have_music"]
+def have_interact():
+    return nest.build_info["have_interact"]
 
 
 @pytest.fixture(autouse=True)
-def skipif_missing_music(request, have_music):
+def skipif_missing_interact(request, have_interact):
     """
     Globally applied fixture that skips tests marked to be skipped when HDF5 is
     missing.
     """
-    if not have_music and request.node.get_closest_marker("skipif_missing_music"):
-        pytest.skip("skipped because missing MUSIC support.")
+    if not have_interact and request.node.get_closest_marker("skipif_missing_interact"):
+        pytest.skip("skipped because missing NEST Interact support.")
 
 
 @pytest.fixture(scope="session")

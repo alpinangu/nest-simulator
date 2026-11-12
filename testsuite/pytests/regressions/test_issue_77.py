@@ -50,13 +50,13 @@ skip_models = [
     "rate_transformer_tanh",  # rate transformer
     "rate_transformer_threshold_lin",  # rate transformer
     "spike_train_injector",  # generator neuron, does not support spike input
-    "music_cont_in_proxy",  # MUSIC device
-    "music_cont_out_proxy",  # MUSIC device
-    "music_event_in_proxy",  # MUSIC device
-    "music_event_out_proxy",  # MUSIC device
-    "music_message_in_proxy",  # MUSIC device
-    "music_rate_in_proxy",  # MUSIC device
-    "music_rate_out_proxy",  # MUSIC device
+    "interact_cont_in_proxy",  # NEST Interact device
+    "interact_cont_out_proxy",  # NEST Interact device
+    "interact_event_in_proxy",  # NEST Interact device
+    "interact_event_out_proxy",  # NEST Interact device
+    "interact_message_in_proxy",  # NEST Interact device
+    "interact_rate_in_proxy",  # MUNEST InteractSIC device
+    "interact_rate_out_proxy",  # MUNEST InteractSIC device
     "astrocyte_lr_1994",  # does not send spikes
     "eprop_readout_bsshslm_2020",  # does not send spikes
     "eprop_iaf_bsshslm_2020",  # does not support stdp synapses

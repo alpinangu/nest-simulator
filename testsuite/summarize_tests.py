@@ -42,7 +42,7 @@ assert int(jp.version.split(".")[0]) >= 2, "junitparser version must be >= 2"
 # Where parameterization is over thread numbers, test configurations without OpenMP will generate
 # fewer tests under pytest. To keep complexity of the testing logic in bounds, minima are used below.
 expected_num_tests = {
-    "06 musictests": 7,
+    "06 nestinteracttests": 5,
     "07 pynesttests": 3719,  # without thread-dependent cases
     "07 pynesttests mpi direct 2": (230, 172),  # first case without thread-dependent cases
     "07 pynesttests mpi direct 3": (58, 0),
@@ -111,7 +111,7 @@ if __name__ == "__main__":
     parser.add_argument("--no-manycore-tests", action="store_true")
     parser.add_argument("--have-mpi", action="store_true")
     parser.add_argument("--have-openmp", action="store_true")
-    parser.add_argument("--have-music", action="store_true")
+    parser.add_argument("--have-nest-interact", action="store_true")
     parser.add_argument("--have-boost", action="store_true")
     args = parser.parse_args()
 
@@ -119,7 +119,7 @@ if __name__ == "__main__":
     no_manycore = args.no_manycore_tests
     have_mpi = args.have_mpi
     have_openmp = args.have_openmp
-    have_music = args.have_music
+    have_nest_interact = args.have_nest_interact
     have_boost = args.have_boost
 
     if not have_mpi:
@@ -128,8 +128,8 @@ if __name__ == "__main__":
     if have_mpi and not have_openmp and "07 pynesttests mpi indirect" in expected_num_tests:
         # mpi_indirect needs both mpi and openmp
         del expected_num_tests["07 pynesttests mpi indirect"]
-    if not have_music:
-        del expected_num_tests["06 musictests"]
+    if not have_nest_interact:
+        del expected_num_tests["06 nestinteracttests"]
     if not have_boost:
         # We use Boost's unit test framework for cpptests
         del expected_num_tests["08 cpptests"]

@@ -59,14 +59,14 @@ skip_list = [
     "cm_default",  # cannot readout V_m directly
     "iaf_cond_alpha_mc",  # cannot readout V_m directly
     "pp_cond_exp_mc_urbanczik",  # cannot readout V_m directly
-    "music_event_in_proxy",  # music device
-    "music_event_out_proxy",  # music device
-    "music_cont_in_proxy",  # music device
-    "music_cont_out_proxy",  # music device
-    "music_message_in_proxy",  # music device
-    "music_message_out_proxy",  # music device
-    "music_rate_in_proxy",  # music device
-    "music_rate_out_proxy",  # music device
+    "interact_event_in_proxy",  # NEST Interact device
+    "interact_event_out_proxy",  # NEST Interact device
+    "interact_cont_in_proxy",  # NEST Interact device
+    "interact_cont_out_proxy",  # NEST Interact device
+    "interact_message_in_proxy",  # NEST Interact device
+    "interact_message_out_proxy",  # NEST Interact device
+    "interact_rate_in_proxy",  # NEST Interact device
+    "interact_rate_out_proxy",  # NEST Interact device
     "astrocyte_lr_1994",  # does not have V_m
 ]
 

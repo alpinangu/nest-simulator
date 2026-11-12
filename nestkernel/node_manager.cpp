@@ -144,7 +144,7 @@ NodeManager::add_node( size_t model_id, long n )
   }
   else
   {
-    add_music_nodes_( *model, min_node_id, max_node_id );
+    add_interact_nodes_( *model, min_node_id, max_node_id );
   }
 
   // check if any exceptions have been raised
@@ -268,7 +268,7 @@ NodeManager::add_devices_( Model& model, size_t min_node_id, size_t max_node_id 
 }
 
 void
-NodeManager::add_music_nodes_( Model& model, size_t min_node_id, size_t max_node_id )
+NodeManager::add_interact_nodes_( Model& model, size_t min_node_id, size_t max_node_id )
 {
 #pragma omp parallel
   {

@@ -75,34 +75,31 @@ def SetAcceptableLatency(port_name, latency):
     Parameters
     ----------
     port_name : str
-        MUSIC port to set latency for
+        NEST Interact port to set latency for
     latency : float
         Latency in ms
     """
 
-    # TODO-PYNEST-NG
-    # sps(kernel.SLILiteral(port_name))
-    # sps(latency)
-    # sr("SetAcceptableLatency")
-    raise NotImplementedError
+    nestkernel.llapi_set_acceptable_latency(port_name, latency)
 
 
 def SetMaxBuffered(port_name, size):
-    """Set the maximum buffer size for a MUSIC port.
+    """Set the maximum buffer size for a NEST Interact port.
 
     Parameters
     ----------
     port_name : str
-        MUSIC port to set buffer size for
+        NEST Interact port to set buffer size for
     size : int
         Buffer size
     """
 
-    # TODO-PYNEST-NG
-    # sps(kernel.SLILiteral(port_name))
-    # sps(size)
-    # sr("SetMaxBuffered")
-    raise NotImplementedError
+    nestkernel.llapi_set_max_buffered(port_name, size)
+
+
+def GetComm():
+    """Get the Comm returned my NEST Interact to NEST"""
+     raise NotImplementedError("This feature is not implemented yet.")
 
 
 def SyncProcesses():

@@ -457,25 +457,26 @@ function( NEST_PROCESS_WITH_MPI_SYNC_TIMER )
   set( MPI_SYNC_TIMER ${with-mpi-sync-timer} PARENT_SCOPE )
 endfunction()
 
-function( NEST_PROCESS_WITH_MUSIC )
-  set( HAVE_MUSIC OFF PARENT_SCOPE )
-  nest_find_package_restrict_if_pinned( Music )
-  if ( NOT with-music )
+function( NEST_PROCESS_WITH_NEST_INTERACT )
+  set( HAVE_NEST_INTERACT OFF PARENT_SCOPE )
+
+  set( NESTInteract_DIR "" CACHE PATH
+  "Directory containing NESTInteractConfig.cmake." )
+
+  nest_find_package_restrict_if_pinned( NESTInteract )
+
+  if ( NOT with-nest-interact )
     return()
   endif ()
+
   if ( NOT HAVE_MPI )
-    message( FATAL_ERROR "-Dwith-music requires -Dwith-mpi=ON." )
+    message( FATAL_ERROR
+      "-Dwith-nest-interact requires -Dwith-mpi=ON." )
   endif ()
-  find_package( Music REQUIRED QUIET )
-  message( STATUS "Found MUSIC: ${MUSIC_LIBRARIES} (found version ${MUSIC_VERSION})" )
-  set( HAVE_MUSIC ON PARENT_SCOPE )
-  set( MUSIC_FOUND "${MUSIC_FOUND}" PARENT_SCOPE )
-  set( MUSIC_LIBRARIES "${MUSIC_LIBRARIES}" PARENT_SCOPE )
-  set( MUSIC_INCLUDE_DIRS "${MUSIC_INCLUDE_DIRS}" PARENT_SCOPE )
-  set( MUSIC_EXECUTABLE "${MUSIC_EXECUTABLE}" PARENT_SCOPE )
-  set( MUSIC_VERSION "${MUSIC_VERSION}" PARENT_SCOPE )
-  include_directories( ${MUSIC_INCLUDE_DIRS} )
-  # is linked in nestkernel/CMakeLists.txt
+
+  find_package( NESTInteract CONFIG REQUIRED )
+
+  set( HAVE_NEST_INTERACT ON PARENT_SCOPE )
 endfunction()
 
 function( NEST_PROCESS_WITH_SIONLIB )
