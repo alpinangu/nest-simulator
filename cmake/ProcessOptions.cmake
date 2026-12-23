@@ -50,7 +50,6 @@ function( NEST_FIND_PACKAGE_RESTRICT_IF_PINNED package_name )
   set( _root "${${package_name}_ROOT}" )
   if ( "${_root}" STREQUAL "" AND DEFINED ENV{${package_name}_ROOT} )
     set( _root "$ENV{${package_name}_ROOT}" )
-    message( "_root in if: |${_root}|")
   endif ()
 
   if ( NOT "${_root}" STREQUAL "" OR CMAKE_PREFIX_PATH )
@@ -459,9 +458,6 @@ endfunction()
 
 function( NEST_PROCESS_WITH_NEST_INTERACT )
   set( HAVE_NEST_INTERACT OFF PARENT_SCOPE )
-
-  set( NESTInteract_DIR "" CACHE PATH
-  "Directory containing NESTInteractConfig.cmake." )
 
   nest_find_package_restrict_if_pinned( NESTInteract )
 
