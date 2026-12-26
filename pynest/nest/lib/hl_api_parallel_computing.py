@@ -99,7 +99,7 @@ def SetMaxBuffered(port_name, size):
 
 def GetComm():
     """Get the Comm returned my NEST Interact to NEST"""
-     raise NotImplementedError("This feature is not implemented yet.")
+    raise NotImplementedError("This feature is not implemented yet.")
 
 
 def SyncProcesses():
